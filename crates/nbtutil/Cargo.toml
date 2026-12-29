@@ -1,0 +1,13 @@
+[package]
+name = "nbtutil"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Port de NBTUtil.exe (NBTExplorer 2.8.0): CLI de consola sobre nbt-core (25 tipos: Program, ConsoleRunner, ConsoleOptions, TypePrinter, 5 ops, NDesk.Options)"
+
+[[bin]]
+name = "nbtutil"
+path = "src/main.rs"
+
+[dependencies]
+nbt-core = { path = "../nbt-core" }

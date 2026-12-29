@@ -1,0 +1,12 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=NBTExplorer
+GenericName=NBT Save Editor
+Comment=Browse, edit and create Minecraft NBT data
+Exec=nbtexplorer %U
+Icon=nbtexplorer
+Terminal=false
+StartupNotify=true
+Categories=Game;Utility;
+Keywords=minecraft;nbt;saves;world;editor;

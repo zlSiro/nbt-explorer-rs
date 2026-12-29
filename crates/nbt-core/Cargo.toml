@@ -1,0 +1,15 @@
+[package]
+name = "nbt-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "NBT core para el port de NBTExplorer 2.8.0: tags, árbol editable, sources, path, search, text, cache (port de Substrate.Nbt / Substrate.Core / NBTModel)"
+
+[dependencies]
+indexmap = { workspace = true }
+flate2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# Oráculo cruzado en tests: parsear los mismos archivos con fastnbt y comparar
+fastnbt = "2.6"

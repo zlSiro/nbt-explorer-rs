@@ -1,0 +1,15 @@
+# Build artifacts
+/target
+node_modules/
+apps/desktop/web/build/
+apps/desktop/src-tauri/gen/
+
+# Reverse-engineering workspace (local evidence, not for the repo):
+# corpus de tests upstream, dumps REA/miembros, fuentes upstream copiadas.
+/analysis
+
+# Oráculo: binarios originales Windows 2.8.0 (evidencia local inmutable).
+/NBTExplorer-2.8.0
+
+# Fase 0 spike (reemplazado por apps/desktop)
+/spike

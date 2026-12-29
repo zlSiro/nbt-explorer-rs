@@ -1,0 +1,18 @@
+/* Reset global (Fase 5b): sin él se aplicaba el margen default del navegador
+   (`body { margin: 8px }`) → `.app { height: 100vh }` desbordaba 16px el
+   viewport y la StatusBar (pie, 22px) quedaba cortada por la mitad. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

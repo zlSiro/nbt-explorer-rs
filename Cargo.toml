@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = ["crates/nbt-core", "crates/nbtutil", "apps/desktop/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+# Release profile (workspace root = authority; per-package profiles are ignored).
+# NOTE: no `panic = "abort"` — nbtutil relies on catch_unwind for Wine parity
+# (panic -> exit 1); see PLAN.md Fase 2.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
+
+[workspace.dependencies]
+indexmap = "2"
+flate2 = { version = "1", features = ["zlib"] }
+thiserror = "2"

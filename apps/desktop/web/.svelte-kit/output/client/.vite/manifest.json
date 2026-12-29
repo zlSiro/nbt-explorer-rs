@@ -1,0 +1,88 @@
+{
+  ".svelte-kit/generated/client-optimized/app.js": {
+    "file": "_app/immutable/entry/app.1Vytwj4F.js",
+    "name": "entry/app",
+    "src": ".svelte-kit/generated/client-optimized/app.js",
+    "isEntry": true,
+    "imports": [
+      "_D0IlrAOg.js",
+      "_bDL1Kuj4.js"
+    ],
+    "dynamicImports": [
+      ".svelte-kit/generated/client-optimized/nodes/0.js",
+      ".svelte-kit/generated/client-optimized/nodes/1.js",
+      ".svelte-kit/generated/client-optimized/nodes/2.js",
+      ".svelte-kit/generated/shared/error-template.js"
+    ]
+  },
+  ".svelte-kit/generated/client-optimized/nodes/0.js": {
+    "file": "_app/immutable/nodes/0.B73YMnot.js",
+    "name": "nodes/0",
+    "src": ".svelte-kit/generated/client-optimized/nodes/0.js",
+    "isEntry": true,
+    "imports": [
+      "_bDL1Kuj4.js",
+      "_D0IlrAOg.js"
+    ],
+    "css": [
+      "_app/immutable/assets/0.-yDBiWmA.css"
+    ]
+  },
+  ".svelte-kit/generated/client-optimized/nodes/1.js": {
+    "file": "_app/immutable/nodes/1.DFmQr4AC.js",
+    "name": "nodes/1",
+    "src": ".svelte-kit/generated/client-optimized/nodes/1.js",
+    "isEntry": true,
+    "imports": [
+      "_bDL1Kuj4.js",
+      "_D0IlrAOg.js",
+      "_O1nPUwts.js"
+    ]
+  },
+  ".svelte-kit/generated/client-optimized/nodes/2.js": {
+    "file": "_app/immutable/nodes/2.BLEGPp80.js",
+    "name": "nodes/2",
+    "src": ".svelte-kit/generated/client-optimized/nodes/2.js",
+    "isEntry": true,
+    "imports": [
+      "_bDL1Kuj4.js",
+      "_D0IlrAOg.js"
+    ],
+    "css": [
+      "_app/immutable/assets/2.B4W6Ern1.css"
+    ]
+  },
+  ".svelte-kit/generated/shared/error-template.js": {
+    "file": "_app/immutable/chunks/Bjy-W4x2.js",
+    "name": "error-template",
+    "src": ".svelte-kit/generated/shared/error-template.js",
+    "isDynamicEntry": true
+  },
+  "_D0IlrAOg.js": {
+    "file": "_app/immutable/chunks/D0IlrAOg.js",
+    "name": "index-client"
+  },
+  "_O1nPUwts.js": {
+    "file": "_app/immutable/chunks/O1nPUwts.js",
+    "name": "client",
+    "imports": [
+      "_D0IlrAOg.js"
+    ]
+  },
+  "_bDL1Kuj4.js": {
+    "file": "_app/immutable/chunks/bDL1Kuj4.js",
+    "name": "disclose-version",
+    "imports": [
+      "_D0IlrAOg.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/client/entry.js": {
+    "file": "_app/immutable/entry/start.GmPmggCZ.js",
+    "name": "entry/start",
+    "src": "node_modules/@sveltejs/kit/src/runtime/client/entry.js",
+    "isEntry": true,
+    "imports": [
+      "_O1nPUwts.js"
+    ]
+  }
+}

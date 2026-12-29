@@ -1,0 +1,84 @@
+# Maintainer: jpablo
+#
+# Native Linux port of NBTExplorer 2.8.0 (Rust + Tauri 2 + Svelte), built
+# from source. Installs BOTH binaries:
+#   /usr/bin/nbtexplorer  — GUI (Tauri)
+#   /usr/bin/nbtutil      — CLI (faithful port of the 2.8.0 NBTUtil)
+#
+# Local build/test (from packaging/aur):
+#   makepkg -fci
+#
+# AUR submission notes:
+#   - The AUR already hosts `nbtexplorer` (2.8.0-3, mono-based) and
+#     `nbtexplorer-bin` (binary, mono). To publish this package, either
+#     request ownership/replace of `nbtexplorer` or rename (e.g.
+#     `nbtexplorer-native`) and adjust `provides`/`conflicts` below.
+#   - For AUR, replace the empty `source` with a tarball/git source and
+#     point `repo_root` at "$srcdir/<dir>" instead of "$startdir":
+#       source=("nbtexplorer-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+#       sha256sums=(...)
+#       repo_root() { echo "$srcdir/nbt-explorer-linux-$pkgver"; }
+
+pkgname=nbtexplorer
+pkgver=2.8.0
+pkgrel=1
+pkgdesc='Browse, edit and create Minecraft NBT data — native port of NBTExplorer 2.8.0'
+arch=('x86_64')
+url='https://github.com/jaquadro/NBTExplorer'
+license=('MIT')
+depends=('gcc-libs' 'webkit2gtk-4.1' 'gtk3' 'libsoup3')
+makedepends=('cargo' 'nodejs' 'npm' 'gcc' 'pkgconf')
+provides=("${pkgname}=${pkgver}")
+conflicts=("${pkgname}")
+source=()
+sha256sums=()
+
+# Local PKGBUILD: build from the repository. Run makepkg from this directory
+# (makepkg requires the PKGBUILD in the cwd); walk up to the repo root so the
+# build works from either location.
+repo_root() {
+  local d="$startdir"
+  while [ ! -f "$d/Cargo.toml" ]; do d="$(dirname "$d")"; done
+  echo "$d"
+}
+
+prepare() {
+  cd "$(repo_root)/apps/desktop/web"
+  npm ci --no-audit --fund=false
+}
+
+build() {
+  local root="$(repo_root)"
+  cd "$root/apps/desktop/web"
+  npm run build
+  cd "$root"
+  # custom-protocol is the default feature: the frontend dist is embedded,
+  # no tauri-cli needed.
+  cargo build --release --locked -p nbtexplorer -p nbtutil
+}
+
+check() {
+  # Unit tests only: the wine/oracle integration tests need wine + the
+  # immutable target and are not part of the package build.
+  cd "$(repo_root)"
+  cargo test --release --locked --lib -p nbt-core -p nbtexplorer
+}
+
+package() {
+  local root="$(repo_root)"
+  install -Dm755 "$root/target/release/nbtexplorer" \
+    "$pkgdir/usr/bin/nbtexplorer"
+  install -Dm755 "$root/target/release/nbtutil" \
+    "$pkgdir/usr/bin/nbtutil"
+  install -Dm644 "$root/packaging/aur/nbtexplorer.desktop" \
+    "$pkgdir/usr/share/applications/nbtexplorer.desktop"
+  local icons="$root/apps/desktop/src-tauri/icons"
+  install -Dm644 "$icons/32x32.png" \
+    "$pkgdir/usr/share/icons/hicolor/32x32/apps/nbtexplorer.png"
+  install -Dm644 "$icons/128x128.png" \
+    "$pkgdir/usr/share/icons/hicolor/128x128/apps/nbtexplorer.png"
+  install -Dm644 "$icons/128x128@2x.png" \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/nbtexplorer.png"
+  install -Dm644 "$root/LICENSE" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
